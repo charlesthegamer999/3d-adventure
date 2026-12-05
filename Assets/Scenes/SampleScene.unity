@@ -442,6 +442,7 @@ GameObject:
   m_Component:
   - component: {fileID: 986266102}
   - component: {fileID: 986266103}
+  - component: {fileID: 986266104}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -458,7 +459,7 @@ Transform:
   m_GameObject: {fileID: 986266101}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.00164, y: 0.59495, z: 4.92599}
+  m_LocalPosition: {x: -10.02, y: 3.42, z: -0.25}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -491,8 +492,26 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 1
+--- !u!114 &986266104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 986266101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 393eac5a9b17ef443a0944923b07387e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  moveSpeed: 6
+  jumpForce: 4
+  airDrag: 2
+  groundDrag: 6
+  moveMultiplier: 10
+  airMultiplier: 0.5
 --- !u!1 &1387783862
 GameObject:
   m_ObjectHideFlags: 0
@@ -599,8 +618,8 @@ Transform:
   m_GameObject: {fileID: 1387783862}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.1004, y: -1.39, z: 10.2362}
-  m_LocalScale: {x: 32.140938, y: 1.0949, z: 39.612083}
+  m_LocalPosition: {x: -13, y: -8.24, z: 0}
+  m_LocalScale: {x: 10, y: 10, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
