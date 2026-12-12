@@ -35,10 +35,12 @@ public class PlayerController : MonoBehaviour
         //Get Inputs
         GetInput();
         //Control Drag
+        ControlDrag();
         //Control Speed
+        ControlSpeed();
 
         //jump controls
-        if(Input.GetKeyDown(KeyCode.Space) && isGrounded)
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             shouldJump = true;
             isGrounded = false;
@@ -89,7 +91,29 @@ public class PlayerController : MonoBehaviour
     // function to jump
 
     //function to control drag
+    void ControlDrag()
+    {
+        if(isGrounded)
+        {
+            rb.linearDamping = groundDrag;
+        }
+        else
+        {
+            rb.linearDamping = airDrag;
+        }
+    }
 
     //function to control speed
+
+    void ControlSpeed()
+    {
+        Vector3 flatVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+        
+        if(flatVelocity.magnitude > moveSpeed)
+        {
+            Vector3 limitVelocity = flatVelocity.normalized * moveSpeed;
+            rb.linearVelocity = new Vector3(limitVelocity.x, rb.linearVelocity.y, limitVelocity.x);
+        }
+    }
 }
 
