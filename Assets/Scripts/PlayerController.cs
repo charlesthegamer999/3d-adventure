@@ -13,8 +13,8 @@ public class PlayerController : MonoBehaviour
     public float airMultiplier = 0.5f;
 
     Vector3 moveDirection;
-    float v;
-    float h;
+  [SerializeField]  float v;
+    [SerializeField] float h;
     float playerHeight = 2f;
     bool isGrounded;
     bool shouldJump = false;
@@ -39,6 +39,17 @@ public class PlayerController : MonoBehaviour
         //Control Speed
         ControlSpeed();
 
+        //Move Player
+
+        MovePlayer();
+
+        if (shouldJump)
+        {
+            shouldJump = false;
+            Jump();
+
+        }
+
         //jump controls
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
@@ -47,18 +58,18 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void FixedUpdate()
-    {
-        //Move Player
-        MovePlayer();
+    /*  private void FixedUpdate()
+       {
+           //Move Player
+           MovePlayer();
 
-        if(shouldJump)
-                    {
-            shouldJump = false;
-            Jump();
-          
-        }
-    }
+           if(shouldJump)
+                       {
+               shouldJump = false;
+               Jump();
+
+           }
+       }*/
 
     //function to get imput
     void GetInput()
@@ -67,6 +78,18 @@ public class PlayerController : MonoBehaviour
         v = Input.GetAxisRaw("Vertical");
 
         moveDirection = transform.forward * v + transform.right * h;
+    if(moveDirection.x > 0 && moveDirection.z < 0)
+        {
+            //This is becasue with SD or AW, one was negative and the other was positive, so they canceled to 0. This one gives a boost to Z
+            moveDirection.z -= 2;
+            Debug.Log("multiplied");
+        }
+        if (moveDirection.x < 0 && moveDirection.z > 0)
+        {
+            moveDirection.z += 2;
+            Debug.Log("multiplied");
+        }
+        Debug.Log(moveDirection + " This is move direction");
     }
 
     //function to move player
